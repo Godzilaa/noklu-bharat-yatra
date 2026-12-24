@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoKlu Bharat Yatra</title>
+<meta name="claude:search" content="A mobile-first concept site for the NoKlu Bharat Yatra, a jelly pouch brand's tour of India in a pink auto-rickshaw called Gulaabo. Visitors follow a sticky road of kilometre-stone milestones, a map of India with the auto moving city to city, flip cards for three flavours, and a dare slip for buyers with a wall of pasted dares. Indian road-trip poster style with a states panel that switches every design state.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Kalam:wght@400;700&family=Modak&family=Outfit:wght@400;600;800;900&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: things you meet on an Indian road. Kilometre stones for milestones, a highway board for the next city,
+   a fare chart for the offer, a number plate for the auto, a paper slip for the dare, a "stick no bills" wall for the dares.
+   Colour comes from the real auto (pink) and the real logo (blue on a mint and periwinkle check). Single theme by choice. */
+:root{
+  color-scheme:light;
+  --ink:#1A0A08;
+  --paper:#FFF1E2;
+  --pink:#FF6B9D;
+  --pink-d:#E63E7B;
+  --blue:#2B4CDE;
+  --mint:#8BE8B0;
+  --peri:#B5CBFF;
+  --yellow:#FFDD3C;
+  --green:#149A55;
+  --red:#E3311F;
+  --orange:#FF8A1F;
+  --currant:#5A2B9C;
+  --lychee:#FFB3C7;
+  --f-logo:"Bagel Fat One","Arial Rounded MT Bold","Arial Black",sans-serif;
+  --f-hindi:"Modak","Nirmala UI","Kohinoor Devanagari",sans-serif;
+  --f-hand:"Kalam","Segoe Print","Comic Sans MS",cursive;
+  --f-body:"Outfit","Trebuchet MS",system-ui,sans-serif;
+  --f-stencil:"Saira Stencil One","Outfit","Arial Black",sans-serif;
+  --b:2.5px solid var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;color:var(--ink);font:400 16px/1.45 var(--f-body);
+  background:conic-gradient(var(--mint) 25%,var(--peri) 0 50%,var(--mint) 0 75%,var(--peri) 0) 0 0/44px 44px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{text-wrap:balance}
+.num{font-variant-numeric:tabular-nums}
+.shell{display:flex;justify-content:center;align-items:flex-start;gap:32px}
+.phone{width:100%;max-width:430px;background:var(--paper);min-height:100vh;position:relative}
+@media (min-width:900px){.shell{padding:28px}.phone{max-width:390px;border:var(--b);box-shadow:10px 10px 0 var(--ink)}}
+
+h2{font:900 40px/.92 var(--f-body);letter-spacing:-.025em;text-transform:uppercase}
+.sub{margin-top:10px;font-size:16px;max-width:32ch}
+section{padding:36px 18px 40px;position:relative}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:var(--b);border-radius:999px;background:var(--yellow);font:800 16px/1 var(--f-body);box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s;text-decoration:none;color:var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.plain{background:#fff}
+.btn.wide{width:100%}
+.btn[disabled]{background:#d8cfc4;color:#6f635c;box-shadow:none;cursor:not-allowed}
+.link{background:none;border:0;padding:10px 0 0;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 1. sticky header: the milestone road ---------- */
+.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:var(--b)}
+.bar1{display:flex;align-items:center;justify-content:space-between;padding:7px 16px 0}
+.logo{font:400 27px/1 var(--f-logo);color:var(--blue);text-decoration:none;letter-spacing:-.5px}
+.cart{background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;min-height:32px}
+.cart b{display:inline-block;min-width:20px;padding:1px 5px;border-radius:10px;background:var(--pink);color:var(--ink);margin-left:5px;text-align:center}
+.cart.bump{animation:jelly .5s}
+.prog{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 16px 9px;position:relative;overflow:hidden}
+.prog-line{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog-count{font:400 23px/1 var(--f-logo)}
+.prog-count small{font:600 13px/1 var(--f-body);margin-left:5px}
+.prog-next{font:800 12.5px/1.15 var(--f-body);background:var(--yellow);border:2px solid var(--ink);border-radius:8px;padding:4px 8px;white-space:nowrap}
+.prog-next.done{background:var(--green);color:#fff}
+.way{position:relative;margin:8px 20px 0 4px;padding-top:30px}
+.stone{--cap:#d3c9bd;position:absolute;top:0;transform:translateX(-50%);width:38px;height:30px;border:2px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;background:linear-gradient(var(--cap) 0 10px,#fff 10px);font:800 11px/1 var(--f-body);display:grid;place-items:end center;padding-bottom:4px;transform-origin:50% 100%}
+.stone.hit{--cap:var(--green)}
+.stone.hit::before{content:"";position:absolute;top:1px;left:15px;width:3px;height:6px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.stone.active{--cap:var(--yellow);animation:nudge 1.2s infinite ease-in-out;z-index:1;box-shadow:0 0 0 3px var(--pink)}
+.road{height:22px;background:var(--ink);border-radius:5px;position:relative}
+.road::after{content:"";position:absolute;left:4px;right:4px;top:10px;height:2px;background:repeating-linear-gradient(90deg,#fff9 0 10px,transparent 10px 20px)}
+.trail{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--pink);border-radius:5px 0 0 5px;transition:width .9s cubic-bezier(.3,.8,.3,1)}
+.rider{position:absolute;bottom:-1px;left:0;width:22px;height:26px;transform:translateX(-50%);transition:left .9s cubic-bezier(.3,.8,.3,1);z-index:2}
+.rider svg{width:100%;height:100%;display:block}
+.prog-list{border-top:2px dashed var(--ink);padding:10px 16px 14px;display:grid;gap:6px}
+.prog-list[hidden]{display:none}
+.mrow{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:8px;padding:7px 10px;border:2px solid var(--ink);border-radius:8px;background:#fff;font-size:14px}
+.mrow b{font:400 17px/1 var(--f-logo)}
+.mrow span:last-child{font-weight:800;font-size:12px}
+.mrow.hit{background:#c9f0d9}
+.mrow.active{background:var(--yellow)}
+.hitbanner{position:absolute;inset:0;background:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;animation:slam .45s cubic-bezier(.2,1.6,.4,1);z-index:5}
+.hitbanner[hidden]{display:none}
+.hitbanner strong{font:400 34px/1 var(--f-logo);color:var(--blue)}
+.hitbanner span{font:800 14px/1.2 var(--f-body);margin-top:5px}
+.confetti{position:absolute;top:-14px;width:8px;height:16px;border-radius:4px;animation:fall 1.8s linear infinite}
+
+/* ---------- opening ---------- */
+.hero{background:var(--pink);padding:26px 18px 0;position:relative;overflow:hidden}
+.hero h1{font:400 104px/.8 var(--f-hindi);color:var(--yellow);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink),8px 8px 0 var(--blue);margin-left:-2px;padding-top:10px}
+.hero h1 span{display:block}
+.hero .big{margin-top:30px;font:900 27px/1 var(--f-body);letter-spacing:-.02em;text-transform:uppercase}
+.hero .lede{margin-top:10px;font-size:17px;line-height:1.4;max-width:30ch}
+.hero .cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.hero-art{margin:8px -18px 0;height:250px;position:relative}
+.hero-art .tarmac{position:absolute;left:0;right:0;bottom:0;height:120px;background:var(--blue);clip-path:polygon(34% 0,66% 0,100% 100%,0 100%)}
+.hero-art .tarmac::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;transform:translateX(-50%);background:repeating-linear-gradient(var(--yellow) 0 22px,transparent 22px 44px);animation:lane .7s linear infinite}
+.hero-art svg{position:absolute;left:50%;bottom:14px;width:200px;height:240px;margin-left:-100px;animation:bob .4s infinite alternate ease-in-out}
+.scrawl{position:absolute;font:700 19px/1.05 var(--f-hand);color:var(--ink)}
+.s1{left:14px;top:8px;transform:rotate(-8deg)}
+.s2{right:14px;top:0;transform:rotate(7deg);text-align:right}
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;font:900 15px/1 var(--f-body);letter-spacing:.04em;padding:11px 0}
+.ticker div{display:inline-block;animation:marq 26s linear infinite}
+.ticker b{font:400 21px/1 var(--f-hindi);color:var(--yellow);letter-spacing:0}
+
+/* ---------- fare chart ---------- */
+.fare{margin-top:18px;border:var(--b);background:#fff;border-radius:6px;box-shadow:5px 5px 0 var(--ink)}
+.fare-h{display:flex;justify-content:space-between;align-items:baseline;background:var(--ink);color:var(--yellow);padding:9px 12px;font:900 15px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.fare-h span:last-child{font:400 22px/1 var(--f-logo);letter-spacing:0;text-transform:none}
+.fare dl{display:grid}
+.fare dl>div{display:grid;grid-template-columns:118px 1fr;border-top:2px solid var(--ink)}
+.fare dl>div:first-child{border-top:0}
+.fare dt{padding:11px 10px;font:800 15px/1.15 var(--f-body);border-right:2px solid var(--ink);background:var(--paper)}
+.fare dd{padding:11px 10px;font-size:14.5px;line-height:1.35}
+
+/* ---------- 2. route ---------- */
+#route{background:var(--peri)}
+.mapbox{position:relative;margin-top:18px;border:var(--b);border-radius:6px;background:var(--blue);box-shadow:5px 5px 0 var(--ink);overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.land{fill:var(--paper);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.landsh{fill:var(--ink);transform:translate(3px,4px)}
+.r-all{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:1 5;stroke-linecap:round}
+.r-case{fill:none;stroke:var(--ink);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dasharray 1.6s cubic-bezier(.6,0,.3,1)}
+.r-done{fill:none;stroke:var(--pink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dasharray 1.6s cubic-bezier(.6,0,.3,1)}
+.city{cursor:pointer}
+.city circle.dot{stroke:var(--ink);stroke-width:2;fill:#fff;transition:fill .4s}
+.city.visited circle.dot{fill:var(--green)}
+.city.current circle.dot{fill:var(--pink)}
+.city.next circle.dot{fill:var(--yellow)}
+.city .ring{fill:none;stroke:var(--ink);stroke-width:2;opacity:0}
+.city.next .ring{animation:ring 1.4s infinite}
+.city text{font:800 11px var(--f-body);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;display:none}
+.city.current text,.city.next text,.city.show text{display:block}
+#mapAuto{transition:transform 1.6s cubic-bezier(.6,0,.3,1)}
+.board{position:absolute;right:8px;bottom:8px;width:49%;background:var(--green);color:#fff;border:3px solid #fff;outline:var(--b);border-radius:8px;padding:9px 10px 10px}
+.board.pop{animation:slam .5s cubic-bezier(.2,1.6,.4,1)}
+.board .k{font:800 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--yellow)}
+.board .hi{font:800 21px/1.15 "Noto Sans Devanagari","Nirmala UI","Kohinoor Devanagari",var(--f-body);margin-top:7px}
+.board h3{font:900 19px/1 var(--f-body);text-transform:uppercase;margin-top:1px;overflow-wrap:anywhere;letter-spacing:-.01em}
+.board .d{font:800 13px/1 var(--f-body);margin-top:7px;background:#fff;color:var(--ink);display:inline-block;padding:3px 6px;border-radius:3px}
+.board p{font-size:12.5px;line-height:1.3;margin-top:6px}
+.nowtag{position:absolute;left:8px;top:8px;background:var(--pink);border:2px solid var(--ink);font:800 13px/1 var(--f-body);padding:6px 9px;border-radius:4px}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:14px;font:600 13px/1 var(--f-body)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -18px 0;padding:4px 18px 10px;scrollbar-width:thin}
+.stop{scroll-snap-align:start;flex:0 0 auto;min-width:112px;border:2px solid var(--ink);border-radius:4px;background:#fff;padding:8px 9px;font-size:13px;line-height:1.25}
+.stop b{display:block;font:800 14px/1.15 var(--f-body)}
+.stop small{font:800 10.5px/1 var(--f-body);display:block;margin-bottom:3px}
+.stop.visited{background:#c9f0d9}.stop.visited b{text-decoration:line-through;text-decoration-thickness:2px}
+.stop.current{background:var(--pink)}
+.stop.next{background:var(--yellow)}
+.fine{font-size:12px;opacity:.8;margin-top:6px}
+
+/* ---------- Gulaabo ---------- */
+#gulaabo{background:var(--yellow);overflow:hidden}
+.plate{display:inline-block;margin-top:16px;background:#FFC400;border:3px solid var(--ink);border-radius:8px;padding:8px 16px 6px;font:900 34px/1 var(--f-body);letter-spacing:.06em;box-shadow:inset 0 0 0 3px #FFC400,inset 0 0 0 5px var(--ink);transform:rotate(-2deg)}
+.spec{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;border:var(--b);background:#fff;border-radius:6px}
+.spec div{padding:10px 12px;border-top:2px solid var(--ink)}
+.spec div:nth-child(-n+2){border-top:0}
+.spec div:nth-child(odd){border-right:2px solid var(--ink)}
+.spec dt{font:800 11.5px/1 var(--f-body);opacity:.7}
+.spec dd{font:900 19px/1.1 var(--f-body);margin-top:4px;letter-spacing:-.01em}
+.spec dd small{display:block;font:400 13px/1.3 var(--f-body);letter-spacing:0;margin-top:2px}
+
+/* ---------- 3. product cards ---------- */
+#jelly{padding-inline:0}
+#jelly>.head{padding-inline:18px}
+.cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 18px 14px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:center;flex:0 0 84%;min-width:0;height:480px;perspective:1200px;position:relative}
+.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.card.open .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:var(--b);border-radius:10px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;padding:14px}
+.front{background:var(--fl);color:var(--fg)}
+.front .hindi{position:absolute;left:-6px;top:54px;font:400 118px/.82 var(--f-hindi);color:#00000029;transform:rotate(-9deg);transform-origin:0 0;white-space:nowrap;pointer-events:none}
+.front>*{position:relative}
+.flipbtn{align-self:flex-end;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;font:800 13px/1 var(--f-body);padding:8px 12px}
+.pouchbtn{background:none;border:0;padding:0;display:block;margin:-6px auto 0;width:96px;height:262px;transform:rotate(11deg)}
+.pouchbtn svg{width:100%;height:100%;filter:drop-shadow(6px 7px 0 #1a0a0855);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.pouchbtn:hover svg{transform:rotate(-7deg) scale(1.04)}
+.card.added .pouchbtn svg{animation:jelly .7s}
+.c-name{font:900 38px/.9 var(--f-body);letter-spacing:-.03em;text-transform:uppercase;margin-top:auto}
+.c-line{font:600 15px/1.3 var(--f-body);margin-top:6px}
+.c-buy{margin-top:12px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border:var(--b);border-radius:8px;padding:8px 8px 8px 12px}
+.price{font:400 28px/1 var(--f-logo)}
+.price small{display:block;font:600 12px/1.1 var(--f-body);margin-top:3px}
+.c-buy .btn{margin-left:auto;min-height:44px;padding:8px 16px;box-shadow:0 3px 0 var(--ink)}
+.qty{margin-left:auto;display:flex;align-items:center;border:var(--b);border-radius:999px;overflow:hidden;background:var(--green);color:#fff;font-weight:800}
+.qty button{width:42px;height:44px;border:0;background:transparent;color:#fff;font-size:22px;font-weight:800}
+.qty span{min-width:58px;text-align:center;font-size:13px;line-height:1.1}
+.tape{display:none;position:absolute;left:-30px;right:-30px;top:150px;background:var(--yellow);color:var(--ink);border-block:var(--b);transform:rotate(-12deg);text-align:center;font:900 22px/1 var(--f-body);letter-spacing:.06em;padding:9px 0;white-space:nowrap}
+.tape b{font:400 24px/1 var(--f-hindi);letter-spacing:0}
+.card.sold .tape{display:block}
+.card.sold .front{background:#cfc6ba;color:var(--ink)}
+.card.sold .pouchbtn svg{filter:grayscale(1) opacity(.6)}
+.back{transform:rotateY(180deg);background:#fff;gap:10px}
+.back-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.back h3{font:900 24px/1 var(--f-body);text-transform:uppercase;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.veg{width:18px;height:18px;border:2px solid var(--green);display:inline-grid;place-items:center;flex:none}
+.veg::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.label{border:2px solid var(--ink);font-size:14px;line-height:1.35}
+.label div{padding:8px 10px;border-top:2px solid var(--ink)}
+.label div:first-child{border-top:0}
+.label dt{font:900 12px/1 var(--f-body);margin-bottom:3px}
+.back .c-buy{margin-top:auto;background:var(--paper)}
+.sample{font-size:11.5px;opacity:.75}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.dots i.on{background:var(--ink)}
+
+/* ---------- 4. dare ---------- */
+#dare{background:var(--blue);color:#fff}
+.slip{margin-top:20px;background:var(--paper);color:var(--ink);padding:26px 18px 20px 34px;position:relative;box-shadow:6px 6px 0 var(--ink);
+  -webkit-mask:radial-gradient(circle 6px at 6px 0,#0000 98%,#000) -6px 0/12px 100% repeat-x;mask:radial-gradient(circle 6px at 6px 0,#0000 98%,#000) -6px 0/12px 100% repeat-x}
+.slip::before{content:"";position:absolute;left:12px;top:30px;bottom:20px;width:10px;background:radial-gradient(circle 4px,var(--blue) 96%,#0000) 0 0/10px 34px repeat-y}
+.slip-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed var(--ink);padding-bottom:9px;margin-bottom:14px;font:900 13px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.slip-h span:last-child{font:700 15px/1 var(--f-hand);letter-spacing:0;text-transform:none;color:var(--red)}
+.slip h3{font:900 27px/.95 var(--f-body);letter-spacing:-.02em;text-transform:uppercase}
+.slip p{margin-top:9px;font-size:15.5px}
+.slip .btn{margin-top:16px}
+.field{display:grid;gap:5px;margin-top:14px}
+.field label{font:800 13px/1 var(--f-body)}
+.field input{font:600 18px/1.2 var(--f-body);padding:12px;border:var(--b);border-radius:6px;background:#fff;width:100%;color:var(--ink)}
+.field .help{font-size:12.5px;opacity:.75}
+.field input.hand{font:700 20px/1.3 var(--f-hand);border:0;border-bottom:var(--b);border-radius:0;background:linear-gradient(#0000 calc(100% - 1px),#2b4cde33 0);padding:10px 2px 6px}
+.err{color:#b3200f;font-weight:800;font-size:14px;margin-top:10px}
+.err:empty{display:none}
+.count{font:800 13px/1 var(--f-body)}
+.count.hot{color:#b3200f}
+.ideas{display:grid;gap:6px;margin-top:12px}
+.ideas button{border:0;background:none;padding:2px 0;font:400 16px/1.2 var(--f-hand);text-align:left;text-decoration:underline dotted;text-underline-offset:3px}
+.quote{font:700 23px/1.2 var(--f-hand);margin-top:12px;overflow-wrap:anywhere;color:var(--blue)}
+.rstamp{position:absolute;right:14px;top:58px;border:3px solid currentColor;border-radius:6px;padding:6px 9px;font:400 17px/1 var(--f-stencil);letter-spacing:.04em;transform:rotate(9deg);opacity:.88;background:#fff1e2cc}
+.rstamp.wait{color:var(--blue)}.rstamp.yes{color:var(--red)}
+.lockrow{display:flex;gap:12px;align-items:center}
+.lock{flex:none;width:54px;height:54px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+
+#wall{background:#3b2620;color:var(--paper);background-image:linear-gradient(#0000 34px,#0003 34px 36px),linear-gradient(90deg,#0000 70px,#0003 70px 72px);background-size:100% 36px,72px 36px}
+.stencil{font:400 38px/1 var(--f-stencil);letter-spacing:.03em;color:#fff;opacity:.9;border:3px solid #fff;display:inline-block;padding:6px 12px;transform:rotate(-1.5deg)}
+#wall .sub{opacity:.9}
+.bills{display:grid;gap:16px;margin:22px 0 0;padding:0;list-style:none}
+.bills li{background:var(--paper);color:var(--ink);padding:16px 14px 12px;position:relative;box-shadow:3px 4px 0 #0006}
+.bills li::before{content:"";position:absolute;left:50%;top:-9px;width:64px;height:18px;margin-left:-32px;background:#ffdd3ccc;transform:rotate(-3deg)}
+.bills li:nth-child(3n+1){transform:rotate(-1.2deg);background:#fff}
+.bills li:nth-child(3n+2){transform:rotate(1deg);margin-left:22px}
+.bills li:nth-child(3n){transform:rotate(-.5deg);margin-right:22px;background:var(--mint)}
+.bills li.mine{background:var(--pink)}
+.bills q{display:block;font:700 21px/1.18 var(--f-hand);quotes:none;padding-right:8px}
+.bills .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:10px;font-size:13px;font-weight:600}
+.mk{font:400 13px/1 var(--f-stencil);letter-spacing:.03em;border:2px solid currentColor;border-radius:4px;padding:4px 6px;transform:rotate(-4deg);white-space:nowrap}
+.mk.ev{color:var(--blue)}.mk.ms{color:var(--green)}.mk.you{color:var(--ink)}
+
+/* ---------- questions, footer ---------- */
+#ask{background:var(--mint)}
+details{border-top:var(--b);padding:14px 0}
+details:last-of-type{border-bottom:var(--b)}
+#ask h2{margin-bottom:18px}
+summary{font:800 18px/1.2 var(--f-body);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 24px/.8 var(--f-logo)}
+details[open] summary::after{content:"–"}
+details p{margin-top:8px;font-size:15.5px;max-width:34ch}
+footer{background:var(--ink);color:var(--paper);padding:34px 18px 120px}
+footer .logo{font-size:64px;color:var(--pink);display:block}
+footer .bye{font:400 30px/1 var(--f-hindi);color:var(--yellow);margin-top:10px}
+footer p{font-size:12.5px;opacity:.75;margin-top:14px;max-width:38ch}
+
+.cartbar{position:sticky;bottom:0;z-index:25;background:var(--ink);color:var(--paper);padding:10px 16px;display:flex;align-items:center;gap:10px;font-weight:800}
+.cartbar[hidden]{display:none}
+.cartbar .btn{margin-left:auto;min-height:42px;box-shadow:none}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:8px;font-weight:600;font-size:14px;z-index:60;width:max-content;max-width:330px;text-align:center}
+.toast[hidden]{display:none}
+
+/* ---------- states remote ---------- */
+.remote{width:290px;position:sticky;top:28px;background:#fff;border:var(--b);border-radius:6px;box-shadow:8px 8px 0 var(--ink);padding:18px;display:none}
+.remote h2{font-size:24px}
+.remote p{font-size:13.5px;margin-top:8px}
+.remote h3{font:800 13px/1 var(--f-body);margin:18px 0 8px}
+.rg{display:flex;flex-wrap:wrap;gap:6px}
+.rg button{border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:800}
+.rg button[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+.fab{position:fixed;right:12px;bottom:14px;z-index:50;min-height:40px;padding:8px 16px;font-size:14px;background:#fff}
+.close{display:none}
+@media (min-width:900px){.remote{display:block}.fab{display:none}}
+@media (max-width:899px){
+  .remote.sheet{display:block;position:fixed;inset:auto 0 0 0;top:auto;width:auto;z-index:70;border-radius:14px 14px 0 0;box-shadow:0 -6px 0 var(--ink);max-height:74vh;overflow:auto}
+  .remote.sheet .close{display:block;position:absolute;right:12px;top:14px;border:2px solid var(--ink);background:var(--paper);border-radius:999px;font-weight:800;padding:5px 11px}
+}
+
+@keyframes bob{to{transform:translateY(-3px)}}
+@keyframes nudge{50%{transform:translateX(-50%) scale(1.12)}}
+@keyframes ring{0%{r:6;opacity:.9}100%{r:17;opacity:0}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes lane{to{background-position:0 44px}}
+@keyframes slam{from{transform:scale(1.4) rotate(-5deg);opacity:0}}
+@keyframes fall{to{transform:translateY(170px) rotate(300deg)}}
+@keyframes jelly{0%{transform:scale(1)}25%{transform:scale(1.18,.82)}50%{transform:scale(.88,1.12)}75%{transform:scale(1.06,.95)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Gulaabo, front on -->
+  <symbol id="auto" viewBox="0 0 200 240">
+    <rect x="24" y="182" width="18" height="38" rx="7" fill="#1A0A08"/>
+    <rect x="158" y="182" width="18" height="38" rx="7" fill="#1A0A08"/>
+    <path d="M30 86h10M160 86h10" stroke="#1A0A08" stroke-width="5"/>
+    <rect x="12" y="72" width="18" height="26" rx="6" fill="#1A0A08"/>
+    <rect x="170" y="72" width="18" height="26" rx="6" fill="#1A0A08"/>
+    <path d="M36 64Q100 6 164 64l7 132q0 9-10 9H39q-10 0-10-9z" fill="#FF6B9D" stroke="#1A0A08" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M47 60Q100 22 153 60" fill="none" stroke="#E63E7B" stroke-width="9" stroke-linecap="round"/>
+    <path d="M48 70Q100 44 152 70l4 54H44z" fill="#D4F1F9" stroke="#1A0A08" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M58 116l26-40" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+    <text x="100" y="80" text-anchor="middle" font-family="Kalam,Segoe Print,cursive" font-weight="700" font-size="17" fill="#E63E7B">Gulaabo</text>
+    <path d="M100 124l22-26" stroke="#1A0A08" stroke-width="3" stroke-linecap="round"/>
+    <rect x="54" y="131" width="28" height="9" rx="3" fill="#FFB020" stroke="#1A0A08" stroke-width="2"/>
+    <rect x="118" y="131" width="28" height="9" rx="3" fill="#FFB020" stroke="#1A0A08" stroke-width="2"/>
+    <path d="M50 148h100l9 44H41z" fill="#1A0A08"/>
+    <circle cx="66" cy="170" r="14" fill="#FFF8D8" stroke="#9a9390" stroke-width="4"/>
+    <circle cx="134" cy="170" r="14" fill="#FFF8D8" stroke="#9a9390" stroke-width="4"/>
+    <path d="M88 160h24l-5 12H93z" fill="#FF6B9D"/>
+    <g fill="#FFDD3C" stroke="#1A0A08" stroke-width="1.5"><circle cx="38" cy="150" r="4"/><circle cx="162" cy="150" r="4"/></g>
+    <g fill="#8BE8B0" stroke="#1A0A08" stroke-width="1.5"><circle cx="37" cy="164" r="3"/><circle cx="163" cy="164" r="3"/></g>
+    <rect x="88" y="194" width="24" height="44" rx="10" fill="#1A0A08"/>
+    <path d="M64 216q36-52 72 0q-36-12-72 0z" fill="#FF3D84" stroke="#1A0A08" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="100" cy="199" r="5" fill="#FFDD3C" stroke="#1A0A08" stroke-width="1.5"/>
+    <circle cx="86" cy="204" r="3" fill="#B5CBFF" stroke="#1A0A08" stroke-width="1.2"/>
+    <circle cx="114" cy="204" r="3" fill="#8BE8B0" stroke="#1A0A08" stroke-width="1.2"/>
+  </symbol>
+  <!-- placeholder stick pouch -->
+  <symbol id="pouch" viewBox="0 0 80 220">
+    <path d="M16 6h48v14H16z" fill="#fff" stroke="#1A0A08" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M24 7v12M32 7v12M40 7v12M48 7v12M56 7v12" stroke="#1A0A08" stroke-width="1.5"/>
+    <path d="M14 20h52q4 60 4 96t-4 84q-1 14-16 14H30q-15 0-16-14-4-48-4-84t4-96z" fill="currentColor" stroke="#1A0A08" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M21 34q-4 60-2 150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55" fill="none"/>
+    <text transform="translate(50 150) rotate(-90)" font-family="Bagel Fat One,Arial Black,sans-serif" font-size="34" fill="#fff" stroke="#1A0A08" stroke-width="1.2" paint-order="stroke">noklu</text>
+    <circle cx="40" cy="186" r="11" fill="#fff" stroke="#1A0A08" stroke-width="2.5"/>
+  </symbol>
+</svg>
+
+<div class="shell">
+<main class="phone" id="top">
+
+  <header class="top">
+    <div class="bar1">
+      <a class="logo" href="#top" aria-label="noklu, back to top">noklu</a>
+      <button class="cart" id="cartBtn" type="button">Cart <b class="num" id="cartN">0</b></button>
+    </div>
+    <button class="prog" id="prog" type="button" aria-expanded="false" aria-controls="progList" aria-label="Pre-order milestones. Tap to see every reward.">
+      <div class="prog-line">
+        <span class="prog-count num"><span id="pCount">0</span><small>pre-orders in</small></span>
+        <span class="prog-next" id="pNext"></span>
+      </div>
+      <div class="way">
+        <div id="pStones"></div>
+        <div class="road"><div class="trail" id="pTrail"></div><div class="rider" id="pRider"><svg><use href="#auto"/></svg></div></div>
+      </div>
+      <div class="hitbanner" id="hit" hidden aria-live="polite"><strong id="hitT"></strong><span id="hitR"></span></div>
+    </button>
+    <div class="prog-list" id="progList" hidden></div>
+  </header>
+
+  <div class="hero">
+    <h1 lang="hi" aria-label="Bharat Yatra"><span>भारत</span><span>यात्रा</span></h1>
+    <p class="big">One pink auto.<br>16 cities. 27 days.</p>
+    <p class="lede">Gulaabo leaves Jammu on 2 January with a boot full of jelly. Every pre-order pushes her closer to Kanyakumari.</p>
+    <div class="cta">
+      <a class="btn" href="#jelly">Pre-order a box · ₹420</a>
+      <a class="btn plain" href="#route">Where is she now?</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <p class="scrawl s1">jelly on board,<br>drive slow!</p>
+      <p class="scrawl s2">we painted<br>her pink</p>
+      <div class="tarmac"></div>
+      <svg><use href="#auto"/></svg>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+  <section id="deal">
+    <h2>What ₹420 gets you</h2>
+    <div class="fare">
+      <div class="fare-h"><span>Fare chart</span><span>₹420</span></div>
+      <dl>
+        <div><dt>6 jelly pouches</dt><dd>Orange, Black Currant or Lychee. Squeeze, don't spoon.</dd></div>
+        <div><dt>1 push for Gulaabo</dt><dd>Your order moves the counter. Every milestone unlocks for everyone.</dd></div>
+        <div><dt>1 dare for the crew</dt><dd>One line. If they pick it, they have to do it on the road.</dd></div>
+        <div><dt>Free shipping</dt><dd>Batch 1 ships by 2 February 2027, anywhere in India.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="route">
+    <h2>Where is Gulaabo now?</h2>
+    <p class="sub">She moves one city at a time. Be there when she reaches yours.</p>
+    <div class="mapbox">
+      <svg viewBox="0 0 360 400" role="img" aria-labelledby="mapTitle">
+        <title id="mapTitle">Map of India with the Bharat Yatra route from Jammu to Kanyakumari</title>
+        <path class="landsh" id="landSh"/>
+        <path class="land" id="land"/>
+        <path class="r-all" id="rAll"/>
+        <path class="r-case" id="rCase"/>
+        <path class="r-done" id="rDone"/>
+        <g id="cities"></g>
+        <g id="mapAuto"><circle r="15" cy="-20" fill="#fff" stroke="#1A0A08" stroke-width="2"/><path d="M-5-7h10l-5 7z" fill="#1A0A08"/><use href="#auto" x="-10" y="-32" width="20" height="24"/></g>
+      </svg>
+      <div class="nowtag">Gulaabo is in <span id="nowCity"></span></div>
+      <div class="board" id="board" aria-live="polite"></div>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:var(--green)"></i>Visited</span>
+      <span><i style="background:var(--pink)"></i>She's here</span>
+      <span><i style="background:var(--yellow)"></i>Next stop</span>
+      <span><i></i>Coming up</span>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="All 16 stops"></div>
+    <p class="fine">Stop dates are placeholders. Map outline: DataMeet India, CC BY 4.0.</p>
+  </section>
+
+  <section id="gulaabo">
+    <h2>Meet Gulaabo</h2>
+    <div class="plate" aria-hidden="true">NK 16 GULAABO</div>
+    <dl class="spec">
+      <div><dt>Colour</dt><dd>Pink<small>We painted her ourselves.</small></dd></div>
+      <div><dt>Wheels</dt><dd>3<small>All of them needed.</small></dd></div>
+      <div><dt>Leaves</dt><dd>2 Jan<small>From Jammu.</small></dd></div>
+      <div><dt>Ends</dt><dd>Kanyakumari<small>27 days later.</small></dd></div>
+      <div><dt>Stops</dt><dd>16 cities<small>Yours might be one.</small></dd></div>
+      <div><dt>Cargo</dt><dd>Jelly<small>A lot of it.</small></dd></div>
+    </dl>
+  </section>
+
+  <section id="jelly">
+    <div class="head">
+      <h2>Pick your jelly</h2>
+      <p class="sub">Three flavours. Tap a pouch to read the label.</p>
+    </div>
+    <div class="cards" id="cards" tabindex="0" aria-label="Flavours"></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </section>
+
+  <section id="dare">
+    <h2>Dare the crew</h2>
+    <p class="sub">One box, one dare, one line. The best ones become a milestone or an event on the trip.</p>
+    <div class="slip" id="slip"></div>
+  </section>
+
+  <section id="wall">
+    <div class="stencil" aria-hidden="true">STICK NO BILLS</div>
+    <h2 style="margin-top:18px">The dare wall</h2>
+    <p class="sub">We stuck them anyway. <span id="wallN"></span> dares approved so far.</p>
+    <ul class="bills" id="bills"></ul>
+  </section>
+
+  <section id="ask">
+    <h2>Before you ask</h2>
+    <details><summary>When does my box ship?</summary><p>Batch 1 ships by 2 February 2027. Shipping is free across India.</p></details>
+    <details><summary>Can I meet Gulaabo?</summary><p>Yes. Find your city on the route and turn up on the date. Bring friends.</p></details>
+    <details><summary>How do dares get picked?</summary><p>The crew reads every dare. Picked ones go on the wall, and some turn into a milestone or a city event.</p></details>
+    <details><summary>What's in the jelly?</summary><p>Flip any flavour card to read its label.</p></details>
+  </section>
+
+  <footer>
+    <span class="logo">noklu</span>
+    <div class="bye" lang="hi">फिर मिलेंगे</div>
+    <p>Concept design for round 2. Milestone rewards, stop dates, events, prices, ingredients and dares are placeholders. Checkout is not built.</p>
+  </footer>
+
+  <div class="cartbar" id="cartbar" hidden>
+    <span class="num" id="cartSum"></span>
+    <button class="btn" id="checkout" type="button">Pre-order now</button>
+  </div>
+</main>
+
+<aside class="remote" id="remote" aria-label="Design states">
+  <button class="close" id="rClose" type="button">Close</button>
+  <h2>States</h2>
+  <p>For reviewers. Switch every state in the brief and watch the site react.</p>
+  <h3>Progress bar</h3>
+  <div class="rg" id="rgP">
+    <button type="button" data-p="start">Start</button>
+    <button type="button" data-p="part">Partway</button>
+    <button type="button" data-p="hit">Milestone hit</button>
+    <button type="button" data-p="done">All done</button>
+    <button type="button" data-p="plus">+1 order</button>
+  </div>
+  <h3>Route map</h3>
+  <div class="rg">
+    <button type="button" id="rPrev">Back a city</button>
+    <button type="button" id="rNext">Drive to next city</button>
+  </div>
+  <h3>Product cards</h3>
+  <div class="rg">
+    <button type="button" id="rFlip">Flip Orange</button>
+    <button type="button" id="rAdd">Add Black Currant</button>
+    <button type="button" id="rSold" aria-pressed="false">Lychee sold out</button>
+  </div>
+  <h3>Dare box</h3>
+  <div class="rg" id="rgD">
+    <button type="button" data-d="locked">Locked</button>
+    <button type="button" data-d="verify">Verify</button>
+    <button type="button" data-d="write">Write</button>
+    <button type="button" data-d="sent">Sent</button>
+    <button type="button" data-d="picked">Picked</button>
+  </div>
+</aside>
+</div>
+
+<button class="btn fab" id="fab" type="button">States</button>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+const OUTLINE=[[77.52,35.48],[79.34,35.99],[80.05,35.42],[80.21,35.58],[80.41,35.48],[80.07,34.71],[79.51,34.45],[79.61,34.24],[79.4,34.0],[78.89,33.97],[79.09,33.64],[78.91,33.62],[78.94,33.38],[79.41,33.19],[79.55,32.68],[78.97,32.34],[78.74,32.7],[78.4,32.53],[78.78,31.99],[78.78,31.31],[79.1,31.45],[79.43,31.02],[79.87,30.97],[80.24,30.76],[80.22,30.58],[81.03,30.25],[80.37,29.75],[80.08,28.82],[81.21,28.36],[81.88,27.86],[82.71,27.72],[82.74,27.5],[83.32,27.33],[83.39,27.48],[83.86,27.35],[84.15,27.52],[84.62,27.34],[84.64,27.05],[85.21,26.76],[85.63,26.87],[85.85,26.57],[86.33,26.62],[86.73,26.42],[87.07,26.59],[87.34,26.35],[87.89,26.49],[88.01,26.36],[88.19,26.74],[87.99,27.12],[88.12,27.92],[88.64,28.12],[88.89,27.86],[88.76,27.57],[88.91,27.29],[88.75,27.14],[89.13,26.81],[92.06,26.85],[92.12,27.29],[92.02,27.48],[91.65,27.48],[91.64,27.76],[92.46,27.79],[92.73,27.98],[92.68,28.15],[93.43,28.66],[94.26,28.93],[94.29,29.15],[94.63,29.3],[95.26,29.07],[96.05,29.38],[96.3,29.19],[96.19,29.04],[96.33,29.11],[96.63,28.73],[96.41,28.51],[96.71,28.61],[97.4,28.01],[96.89,27.61],[97.14,27.09],[96.7,27.37],[96.23,27.28],[95.15,26.62],[95.19,26.07],[94.63,25.4],[94.71,24.94],[94.16,23.85],[93.33,24.08],[93.39,23.13],[93.13,23.04],[93.2,22.26],[92.91,21.94],[92.7,22.16],[92.68,22.01],[92.6,21.98],[92.28,23.72],[91.96,23.73],[91.84,23.09],[91.62,22.94],[91.41,23.28],[91.35,23.1],[91.16,23.61],[91.37,24.11],[91.9,24.14],[92.16,24.42],[92.23,24.9],[92.5,24.88],[92.43,25.03],[89.84,25.29],[89.89,25.95],[89.68,26.24],[89.58,25.97],[89.36,26.01],[89.09,26.4],[88.9,26.41],[89.05,26.24],[88.67,26.26],[88.4,26.63],[88.52,26.36],[88.18,26.15],[88.11,25.82],[88.81,25.52],[89.01,25.26],[88.44,25.21],[88.4,24.95],[88.14,24.94],[88.01,24.67],[88.74,24.28],[88.56,23.65],[88.8,23.5],[88.72,23.26],[89.0,23.22],[88.84,23.01],[89.1,21.64],[88.72,21.68],[88.64,22.08],[88.45,21.61],[88.27,21.73],[88.25,21.56],[88.21,22.15],[88.18,22.19],[88.02,22.22],[88.19,22.1],[87.8,21.7],[86.91,21.34],[86.87,20.78],[87.07,20.72],[86.37,19.95],[85.04,19.39],[84.13,18.31],[82.31,17.04],[82.3,16.56],[81.27,16.29],[80.94,15.71],[80.68,15.89],[80.26,15.67],[80.05,15.07],[80.35,13.28],[79.76,11.67],[79.88,10.31],[79.29,10.26],[78.9,9.49],[79.19,9.28],[78.27,9.02],[78.07,8.37],[77.55,8.07],[77.01,8.35],[76.55,8.9],[76.67,8.99],[76.54,8.93],[76.36,9.36],[75.87,11.12],[75.2,12.0],[74.52,14.24],[73.46,16.05],[73.3,17.29],[72.93,18.22],[73.1,18.14],[73.09,18.32],[72.92,18.35],[72.86,18.69],[73.07,19.02],[72.99,19.19],[72.96,19.04],[72.81,18.89],[72.79,19.3],[72.91,19.29],[72.74,19.46],[72.89,19.52],[72.66,19.83],[72.93,20.76],[72.6,21.3],[72.93,21.68],[72.54,21.66],[72.75,21.97],[72.51,21.98],[72.59,22.2],[72.76,22.17],[72.91,22.26],[72.33,22.31],[72.11,21.2],[70.82,20.69],[70.16,21.05],[68.94,22.31],[69.07,22.48],[69.23,22.26],[70.17,22.54],[70.45,22.97],[70.22,23.06],[69.71,22.74],[69.2,22.84],[68.43,23.51],[68.81,23.88],[68.43,23.82],[68.35,23.58],[68.17,23.62],[68.36,23.97],[68.75,23.97],[68.81,24.31],[70.03,24.17],[70.56,24.42],[70.71,24.22],[71.12,24.4],[70.66,25.7],[70.27,25.71],[70.1,25.94],[70.17,26.55],[69.51,26.74],[69.59,27.18],[70.37,28.01],[70.87,27.71],[71.9,27.96],[72.39,28.77],[72.95,29.03],[73.4,29.95],[73.97,30.2],[73.93,30.49],[74.7,31.07],[74.51,31.13],[74.61,31.89],[75.37,32.23],[75.1,32.48],[74.68,32.49],[74.71,32.84],[74.37,32.77],[73.63,33.09],[73.4,34.38],[74.13,35.12],[73.75,35.22],[73.79,35.52],[73.41,35.53],[73.18,35.86],[72.57,35.85],[72.55,36.23],[73.06,36.7],[73.86,36.72],[73.67,36.92],[75.15,37.03],[76.72,36.16],[76.84,35.86],[77.52,35.48]];
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-IN');
+
+/* ---------- placeholder content ---------- */
+const MS = [
+  {n:100,  r:'Sticker sheet drops'},
+  {n:250,  r:'Flavour vote opens'},
+  {n:500,  r:'Gulaabo goes disco'},
+  {n:1000, r:'Free pouch day'},
+  {n:2500, r:'One bonus city'},
+  {n:5000, r:'Kanyakumari beach party'}
+];
+const CITIES = [
+  ['Jammu','जम्मू',74.86,32.73,'Flag-off with kahwa and the first 100 pouches'],
+  ['Dharamshala','धर्मशाला',76.32,32.22,'Jelly toss with the hill cricket crowd'],
+  ['Amritsar','अमृतसर',74.87,31.63,'Jelly against lassi on Lawrence Road'],
+  ['Delhi','दिल्ली',77.21,28.61,'Midnight pouch run through Connaught Place'],
+  ['Jaipur','जयपुर',75.79,26.91,'Pouch hunt around Hawa Mahal'],
+  ['Kota','कोटा',75.86,25.18,'Exam-break jelly drop for coaching students'],
+  ['Ahmedabad','अहमदाबाद',72.57,23.02,'Pouches fly at a kite terrace party'],
+  ['Vadodara','वडोदरा',73.18,22.31,'A garba round with jelly for every dancer'],
+  ['Mumbai','मुंबई',72.88,19.08,'Sunrise handout on Marine Drive'],
+  ['Pune','पुणे',73.86,18.52,'College fest pop-up on FC Road'],
+  ['Goa','गोवा',73.83,15.49,'Beach shack sundowner with frozen jelly'],
+  ['Bangalore','बेंगलुरु',77.59,12.97,'Traffic-jam handouts at Silk Board'],
+  ['Pondicherry','पुदुच्चेरी',79.81,11.94,'Cycle parade down the Promenade'],
+  ['Kochi','कोच्चि',76.27,9.93,'Backwater boat relay with the crew'],
+  ['Thiruvananthapuram','तिरुवनंतपुरम',76.94,8.52,'Gulaabo gets one last coat of pink'],
+  ['Kanyakumari','कन्याकुमारी',77.54,8.09,'The finale, where three seas meet']
+].map((c,i)=>({name:c[0],hi:c[1],lon:c[2],lat:c[3],what:c[4],
+  date:new Date(2027,0,2+Math.round(i*26/15)).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}));
+const FLAVOURS = [
+  {id:'orange',name:'Orange',hi:'संतरा',col:'var(--orange)',fg:'var(--ink)',
+   line:'Tangy first, sweet after. Like a Nagpur santra in winter sun.',
+   taste:'Bright, citrusy and a little khatta. Best straight from the fridge.',
+   ing:'Water, orange juice, konjac, seaweed extract, citric acid, natural flavour.'},
+  {id:'currant',name:'Black Currant',hi:'करंट',col:'var(--currant)',fg:'#fff',
+   line:'Deep, jammy and dark. Purple tongue guaranteed.',
+   taste:'Rich berry with a sour kick at the end. Like the ice cream, minus the spoon.',
+   ing:'Water, black currant juice, konjac, seaweed extract, citric acid, natural flavour.'},
+  {id:'lychee',name:'Lychee',hi:'लीची',col:'var(--lychee)',fg:'var(--ink)',
+   line:'Floral, juicy and ice-cold. Summer holidays in a pouch.',
+   taste:'Light, sweet and perfumed. The one people finish before sharing.',
+   ing:'Water, lychee juice, konjac, seaweed extract, citric acid, natural flavour.'}
+];
+const WALL = [
+  {t:'Hand out pouches at Marine Drive at sunrise',by:'Ananya, Mumbai',k:'ev',tag:'EVENT · MUMBAI'},
+  {t:'Name the auto after the 1,000th buyer',by:'Zoya, Delhi',k:'ms',tag:'MILESTONE · 1,000'},
+  {t:'Get a truck artist to paint the back of the auto',by:'Kabir, Jaipur',k:'ev',tag:'EVENT · JAIPUR'},
+  {t:'Race a cycle rickshaw through Chandni Chowk',by:'Dev, Delhi',k:'',tag:''},
+  {t:'Crew talks only in film dialogues for a full day',by:'Meher, Pune',k:'',tag:''},
+  {t:'Serve jelly at a Kota coaching class at 6 am',by:'Arjun, Kota',k:'',tag:''}
+];
+const IDEAS = ['Sing for a toll booth uncle','Jelly for every traffic cop in Pune','Crew does garba at a petrol pump'];
+const DEMO_DARE = 'Crew does bhangra at the Wagah border';
+
+/* ---------- state ---------- */
+const state = {count:640, city:3, cart:{}, open:{}, sold:{}, dare:'locked', dareText:'', order:'', phone:''};
+
+/* ---------- 1. progress ---------- */
+function pct(n){
+  const pts=[0,...MS.map(m=>m.n)];
+  if(n>=pts[pts.length-1]) return 100;
+  for(let i=1;i<pts.length;i++) if(n<pts[i]) return ((i-1)+(n-pts[i-1])/(pts[i]-pts[i-1]))/MS.length*100;
+}
+const short = n => n>=1000 ? (n/1000)+'K' : ''+n;
+function renderProgress(){
+  const n=state.count, ai=MS.findIndex(m=>n<m.n), done=ai<0;
+  $('pTrail').style.width=pct(n)+'%'; $('pRider').style.left=pct(n)+'%';
+  $('pStones').innerHTML=MS.map((m,i)=>`<span class="stone ${n>=m.n?'hit':i===ai?'active':''}" style="left:${(i+1)/MS.length*100}%">${short(m.n)}</span>`).join('');
+  const nx=$('pNext'); nx.classList.toggle('done',done);
+  nx.textContent = done ? 'All 6 unlocked' : n===0 ? `First ${MS[0].n}: ${MS[0].r}` : `${fmt(MS[ai].n-n)} to go: ${MS[ai].r}`;
+  $('progList').innerHTML=MS.map((m,i)=>`<div class="mrow ${n>=m.n?'hit':i===ai?'active':''}"><b class="num">${fmt(m.n)}</b><span>${m.r}</span><span>${n>=m.n?'Unlocked':i===ai?'Next':'Ahead'}</span></div>`).join('');
+}
+function setCount(to, celebrate){
+  const from=state.count, t0=performance.now(), crossed=MS.filter(m=>from<m.n&&to>=m.n).pop();
+  state.count=to; renderProgress();
+  const el=$('pCount');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){ el.textContent=fmt(to); }
+  else (function tick(t){const k=Math.min(1,(t-t0)/900); el.textContent=fmt(Math.round(from+(to-from)*k)); if(k<1) requestAnimationFrame(tick);})(t0);
+  if(crossed && celebrate!==false) setTimeout(()=>celebrateHit(crossed),700);
+}
+function celebrateHit(m){
+  const h=$('hit');
+  $('hitT').textContent=fmt(m.n)+' hit!'; $('hitR').textContent='Unlocked: '+m.r;
+  h.querySelectorAll('.confetti').forEach(c=>c.remove());
+  const cols=['var(--pink)','var(--blue)','var(--mint)','var(--orange)','var(--currant)','#fff'];
+  for(let i=0;i<22;i++){const c=document.createElement('i');c.className='confetti';c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%6]};animation-delay:${-Math.random()*1.8}s;animation-duration:${1.2+Math.random()}s`;h.appendChild(c);}
+  h.hidden=false; clearTimeout(celebrateHit.t);
+  celebrateHit.t=setTimeout(()=>{h.hidden=true;},4200);
+}
+$('prog').addEventListener('click',()=>{const l=$('progList'); l.hidden=!l.hidden; $('prog').setAttribute('aria-expanded',!l.hidden);});
+
+/* ---------- 2. route map ---------- */
+const X = lon => (lon-67.3)*11.75, Y = lat => (37.6-lat)*12.75;
+const P = CITIES.map(c=>[X(c.lon),Y(c.lat)]);
+P[15][1]+=3; P[14][0]-=3;            // the last two stops sit 8px apart; nudge so both dots read
+const SEG = P.map((p,i)=>i?Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]):0);
+const TOTAL = SEG.reduce((a,b)=>a+b,0);
+function initMap(){
+  const d='M'+OUTLINE.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')+'Z';
+  $('land').setAttribute('d',d); $('landSh').setAttribute('d',d);
+  const r='M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+  ['rAll','rCase','rDone'].forEach(id=>$(id).setAttribute('d',r));
+  $('cities').innerHTML=CITIES.map((c,i)=>{
+    const left = i>=11 && i!==12;
+    return `<g class="city" data-i="${i}" transform="translate(${P[i][0].toFixed(1)} ${P[i][1].toFixed(1)})"><circle class="ring" r="6"/><circle class="dot" r="5"/><text x="${left?-9:9}" y="4" text-anchor="${left?'end':'start'}">${c.name}</text><title>${c.name}, ${c.date}</title></g>`;}).join('');
+  $('cities').addEventListener('click',e=>{const g=e.target.closest('.city'); if(g) g.classList.toggle('show');});
+}
+function renderMap(prev){
+  const i=state.city, cls=j=>j<i?'visited':j===i?'current':j===i+1?'next':'';
+  document.querySelectorAll('#cities .city').forEach((g,j)=>{g.classList.remove('visited','current','next');const c=cls(j);if(c)g.classList.add(c);});
+  const len=SEG.slice(0,i+1).reduce((a,b)=>a+b,0), da=`${len} ${TOTAL+10}`;
+  $('rDone').style.strokeDasharray=da; $('rCase').style.strokeDasharray=da;
+  $('mapAuto').style.transform=`translate(${P[i][0]}px,${P[i][1]}px)`;
+  $('nowCity').textContent=CITIES[i].name;
+  const n=CITIES[i+1], b=$('board');
+  b.innerHTML = n ? `<div class="k">Next stop</div><div class="hi" lang="hi">${n.hi}</div><h3>${n.name}</h3><div class="d num">${n.date}</div><p>${n.what}</p>`
+                  : `<div class="k">Last stop</div><div class="hi" lang="hi">यात्रा पूरी</div><h3>She made it</h3><div class="d">16 of 16 cities</div><p>Gulaabo reached the tip of India.</p>`;
+  if(prev!=null){b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');}
+  $('strip').innerHTML=CITIES.map((c,j)=>`<div class="stop ${cls(j)}"><small>${j<i?'Visited':j===i?"She's here":j===i+1?'Next stop':'Coming up'}</small><b>${c.name}</b><span class="num">${c.date}</span></div>`).join('');
+  const cur=$('strip').children[i]; if(cur) $('strip').scrollTo({left:cur.offsetLeft-18,behavior:prev==null?'auto':'smooth'});
+}
+function drive(d){const p=state.city, n=Math.max(0,Math.min(CITIES.length-1,p+d)); if(n===p) return toast(d>0?'Kanyakumari is the last stop.':'Jammu is the first stop.'); state.city=n; renderMap(p);}
+
+/* ---------- 3. product cards ---------- */
+function renderCards(){
+  $('cards').innerHTML=FLAVOURS.map(f=>{
+    const q=state.cart[f.id]||0, sold=!!state.sold[f.id], open=!!state.open[f.id];
+    const buy = sold ? `<button class="btn" type="button" disabled>Sold out</button>`
+      : q ? `<div class="qty"><button type="button" data-a="dec" aria-label="Remove one ${f.name} box">−</button><span class="num">${q} in<br>cart</span><button type="button" data-a="inc" aria-label="Add one ${f.name} box">+</button></div>`
+      : `<button class="btn blue" type="button" data-a="inc">Pre-order</button>`;
+    const buyRow=`<div class="c-buy"><div class="price num">₹420<small>box of 6</small></div>${buy}</div>`;
+    return `<article class="card ${open?'open':''} ${q?'added':''} ${sold?'sold':''}" data-id="${f.id}" style="--fl:${f.col};--fg:${f.fg}">
+      <div class="flip">
+        <div class="face front" ${open?'inert':''}>
+          <div class="hindi" lang="hi" aria-hidden="true">${f.hi}</div>
+          <button class="flipbtn" type="button" data-a="flip">Read the label</button>
+          <button class="pouchbtn" type="button" data-a="flip" aria-label="Flip the ${f.name} card"><svg style="color:${f.col}"><use href="#pouch"/></svg></button>
+          <div class="tape">SOLD OUT · <b lang="hi">सब खतम</b> · SOLD OUT</div>
+          <h3 class="c-name">${f.name}</h3>
+          <p class="c-line">${sold?'Gone for now. Back when the next batch sets.':f.line}</p>
+          ${buyRow}
+        </div>
+        <div class="face back" ${open?'':'inert'}>
+          <div class="back-h"><h3><span class="veg" title="Vegetarian"></span>${f.name}</h3><button class="flipbtn" type="button" data-a="flip">Flip back</button></div>
+          <dl class="label"><div><dt>Taste</dt><dd>${f.taste}</dd></div><div><dt>Ingredients</dt><dd>${f.ing}</dd></div><div><dt>Pack size</dt><dd>6 pouches in a box. No spoon needed.</dd></div></dl>
+          <p class="sample">Sample label. Final ingredients come from NoKlu.</p>
+          ${buyRow}
+        </div>
+      </div></article>`;}).join('');
+  renderCart();
+}
+function renderCart(){
+  const n=Object.values(state.cart).reduce((a,b)=>a+b,0);
+  $('cartN').textContent=n; $('cartbar').hidden=!n;
+  $('cartSum').textContent=`${n} ${n===1?'box':'boxes'} · ₹${fmt(n*420)}`;
+  $('fab').style.bottom = n ? '76px' : '14px';
+}
+function cardAct(id,a){
+  const sl=$('cards').scrollLeft;
+  if(a==='flip'){
+    state.open[id]=!state.open[id];
+    const el=document.querySelector(`.card[data-id="${id}"]`); el.classList.toggle('open',state.open[id]);
+    el.querySelector('.front').toggleAttribute('inert',state.open[id]); el.querySelector('.back').toggleAttribute('inert',!state.open[id]); return;
+  }
+  if(a==='inc'&&!state.sold[id]){state.cart[id]=(state.cart[id]||0)+1; const c=$('cartBtn'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');}
+  if(a==='dec'){state.cart[id]=Math.max(0,(state.cart[id]||0)-1); if(!state.cart[id]) delete state.cart[id];}
+  renderCards(); $('cards').scrollLeft=sl;
+}
+$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-a]'); if(b) cardAct(b.closest('.card').dataset.id,b.dataset.a);});
+function dots(){const c=$('cards'), i=Math.round(c.scrollLeft/(c.scrollWidth/FLAVOURS.length)); $('dots').innerHTML=FLAVOURS.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('');}
+$('cards').addEventListener('scroll',dots,{passive:true});
+$('cards').addEventListener('keydown',e=>{if(e.target!==$('cards'))return; if(e.key==='ArrowRight')$('cards').scrollBy({left:300,behavior:'smooth'}); if(e.key==='ArrowLeft')$('cards').scrollBy({left:-300,behavior:'smooth'});});
+$('cartBtn').addEventListener('click',()=>$('jelly').scrollIntoView());
+$('checkout').addEventListener('click',()=>toast('Checkout is not built in this concept. Payment starts here.'));
+
+/* ---------- 4. dare ---------- */
+const STEPS=['locked','verify','write','sent','picked'];
+const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderDare(){
+  const s=state.dare, mine=esc(state.dareText||DEMO_DARE), ev=CITIES[Math.min(15,state.city+2)];
+  const head=`<div class="slip-h"><span>Dare slip</span><span>No. ${esc(state.order||'NK-_____')}</span></div>`;
+  const V={
+    locked:`<div class="lockrow"><div class="lock"><svg width="28" height="28" viewBox="0 0 34 34" fill="none" stroke="#FFDD3C" stroke-width="3.5" stroke-linecap="round"><rect x="6" y="15" width="22" height="15" rx="3" fill="#FFDD3C"/><path d="M11 15v-4a6 6 0 0 1 12 0v4"/></svg></div><h3>Buyers only.</h3></div>
+      <p>Pre-order one box and this slip is yours. If the crew picks your dare, they have to do it, and your name goes on the wall.</p>
+      <a class="btn wide" href="#jelly">Pre-order to unlock · ₹420</a>
+      <button class="link" type="button" data-go="verify">Already ordered? Verify your order</button>`,
+    verify:`<h3>Prove you're in.</h3><p>Use the order number from your confirmation message and the phone number you ordered with.</p>
+      <form id="vform" novalidate>
+        <div class="field"><label for="ordNo">Order number</label><input id="ordNo" name="order" autocomplete="off" placeholder="NK-10234" value="${esc(state.order)}"><span class="help">NK, then 4 to 6 digits.</span></div>
+        <div class="field"><label for="phNo">Phone number</label><input id="phNo" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" value="${esc(state.phone)}"><span class="help">10 digits, without +91.</span></div>
+        <p class="err" id="verr" role="alert"></p>
+        <button class="btn blue wide" type="submit">Verify my order</button>
+      </form>
+      <button class="link" type="button" data-go="locked">I haven't ordered yet</button>`,
+    write:`<h3>Okay, dare us.</h3><p>One line. Keep it legal, keep it fun.</p>
+      <form id="wform" novalidate>
+        <div class="field"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="dareIn">I dare the crew to</label><span class="count num" id="dcount">0/80</span></div>
+        <input class="hand" id="dareIn" maxlength="80" autocomplete="off" placeholder="write it here" value="${esc(state.dareText)}"></div>
+        <div class="ideas">${IDEAS.map(i=>`<button type="button" data-idea="${i}">${i}</button>`).join('')}</div>
+        <p class="err" id="werr" role="alert"></p>
+        <button class="btn blue wide" type="submit">Send my dare</button>
+      </form>`,
+    sent:`<div class="rstamp wait">UNDER REVIEW</div><h3>Sent.</h3>
+      <p class="quote">"${mine}"</p>
+      <p>The crew is reading. If they pick it, it goes up on the wall below.</p>`,
+    picked:`<div class="rstamp yes">PICKED</div><h3>They said yes.</h3>
+      <p class="quote">"${mine}"</p>
+      <p>It's now an event in <b>${ev.name}</b> on <b>${ev.date}</b>. Come watch them do it.</p>
+      <a class="btn wide" href="#wall">See it on the wall</a>`
+  };
+  $('slip').innerHTML=head+V[s];
+  const list = s==='picked' ? [{t:state.dareText||DEMO_DARE,by:'You',k:'you',tag:'YOURS · EVENT'},...WALL] : WALL;
+  $('bills').innerHTML=list.map(d=>`<li class="${d.k==='you'?'mine':''}"><q>${esc(d.t)}</q><div class="meta"><span>${d.by}</span>${d.tag?`<span class="mk ${d.k}">${d.tag}</span>`:''}</div></li>`).join('');
+  $('wallN').textContent=list.length;
+  document.querySelectorAll('#rgD button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===s));
+  if(s==='write') countDare();
+}
+function countDare(){const v=$('dareIn').value.length, c=$('dcount'); c.textContent=v+'/80'; c.classList.toggle('hot',v>=70);}
+function goDare(s){state.dare=s; renderDare();}
+$('slip').addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g) return goDare(g.dataset.go);
+  const i=e.target.closest('[data-idea]'); if(i){$('dareIn').value=i.dataset.idea; state.dareText=i.dataset.idea; countDare(); $('dareIn').focus();}
+});
+$('slip').addEventListener('input',e=>{
+  if(e.target.id==='dareIn'){state.dareText=e.target.value; countDare();}
+  if(e.target.id==='ordNo') state.order=e.target.value;
+  if(e.target.id==='phNo') state.phone=e.target.value;
+});
+$('slip').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='vform'){
+    const o=state.order.trim(), p=state.phone.replace(/\D/g,'');
+    if(!/^NK-?\d{4,6}$/i.test(o)) return $('verr').textContent="That order number doesn't look right. It should look like NK-10234.";
+    if(p.length!==10) return $('verr').textContent='Enter the 10-digit phone number you ordered with.';
+    goDare('write');
+  }
+  if(e.target.id==='wform'){
+    if(state.dareText.trim().length<8) return $('werr').textContent='Write a little more so the crew knows what to do.';
+    goDare('sent');
+  }
+});
+
+/* ---------- states remote, toast, boot ---------- */
+function toast(m){const t=$('toast'); t.textContent=m; t.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>t.hidden=true,2600);}
+$('rgP').addEventListener('click',e=>{
+  const p=e.target.dataset.p; if(!p) return;
+  if(p==='start') setCount(0,false);
+  if(p==='part') setCount(640,false);
+  if(p==='done') setCount(5000,false);
+  if(p==='plus') setCount(state.count+1);
+  if(p==='hit'){ state.count=988; renderProgress(); $('pCount').textContent='988'; setTimeout(()=>setCount(1000),350); }
+});
+$('rPrev').addEventListener('click',()=>{$('route').scrollIntoView();drive(-1);});
+$('rNext').addEventListener('click',()=>{$('route').scrollIntoView();drive(1);});
+$('rFlip').addEventListener('click',()=>{$('jelly').scrollIntoView();$('cards').scrollTo({left:0,behavior:'smooth'});setTimeout(()=>cardAct('orange','flip'),350);});
+$('rAdd').addEventListener('click',()=>{$('jelly').scrollIntoView();cardAct('currant','inc');const c=$('cards').children[1];$('cards').scrollTo({left:c.offsetLeft-28,behavior:'smooth'});});
+$('rSold').addEventListener('click',e=>{state.sold.lychee=!state.sold.lychee; if(state.sold.lychee) delete state.cart.lychee; e.target.setAttribute('aria-pressed',!!state.sold.lychee); $('jelly').scrollIntoView(); renderCards(); $('cards').scrollTo({left:9999,behavior:'smooth'});});
+$('rgD').addEventListener('click',e=>{const d=e.target.dataset.d; if(d){goDare(d); $('dare').scrollIntoView();}});
+$('fab').addEventListener('click',()=>$('remote').classList.add('sheet'));
+$('rClose').addEventListener('click',()=>$('remote').classList.remove('sheet'));
+$('remote').addEventListener('click',e=>{if(e.target.closest('.rg button')) $('remote').classList.remove('sheet');});
+
+const T='HORN OK PLEASE &nbsp;·&nbsp; <b lang="hi">जेली OK प्लीज़</b> &nbsp;·&nbsp; JAMMU TO KANYAKUMARI &nbsp;·&nbsp; <b lang="hi">देखो मगर प्यार से</b> &nbsp;·&nbsp; USE DIPPER AT NIGHT &nbsp;·&nbsp; <b lang="hi">फिर मिलेंगे</b> &nbsp;·&nbsp; ';
+$('tick').innerHTML=T+T;
+
+function start(d){
+  Object.assign(state,d||{});
+  initMap(); renderProgress(); $('pCount').textContent=fmt(state.count);
+  renderMap(null); renderCards(); dots(); renderDare();
+  $('rSold').setAttribute('aria-pressed',!!state.sold.lychee);
+}
+window.claude?.hot?.snapshot?.(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
